@@ -1,0 +1,65 @@
+// The Matrix (matrix.js): the red pill. BOLD.OS's theme (bold.css, .is-matrix): dark green-black, pale
+// phosphor green with its glow, Courier, scanlines, and the rain.
+$mx-ink: #b4f0bd;
+$mx-font: 'Courier New', Courier, monospace;
+
+// Turning: no element moves by itself; the page crossfades whole (matrix.js, turn).
+html.mx-turning, html.mx-turning *, html.mx-turning *::before, html.mx-turning *::after { transition: none !important; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .6s; }
+
+html.is-matrix {
+  background: radial-gradient(ellipse at 45% 35%, #0f2219 0%, #08140e 65%, #030805 100%) fixed #08140e;
+  color-scheme: dark;
+
+  body {
+    background: transparent;
+    text-shadow: 0 0 1px rgba(180, 240, 189, .8), 0 0 8px rgba(110, 230, 140, .35);
+  }
+
+  div, p, h1, h2, h3, h4, ol, ul, li {
+    background: transparent;
+    font-family: $mx-font;
+    color: $mx-ink;
+  }
+
+  h1, h2, h3, h4, strong, b { font-weight: 700; }
+
+  a, a:visited {
+    color: #d8ffe0;
+    box-shadow: inset 0 1em 0 rgba(180, 240, 189, .2);
+  }
+
+  a:hover { box-shadow: inset 0 1em 0 rgba(180, 240, 189, .38); }
+  a.noborder, a.noborder:hover { box-shadow: none; }
+
+  hr { border-color: rgba(150, 240, 170, .18); }
+
+  #nav { border-left-color: rgba(150, 240, 170, .18); }
+  #nav a { color: #5f9e70; box-shadow: none; }
+  #nav a:hover { color: #e2ffe8; box-shadow: inset 10em 0 0 rgba(180, 240, 189, .2); }
+
+  .fa, .fab, .far, .fas { color: $mx-ink !important; filter: opacity(.7); }
+  .fa-scholar, .fa-gmail { filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(2.2) brightness(1.1) opacity(.7); }
+  .fa:hover, .fab:hover { filter: none; }
+
+  // Courier is wider: keep the header on its lines, so the page doesn't jump.
+  #init { display: none; }
+  #pills div { white-space: nowrap; }
+  #social { font-family: Sherpa; }
+  #reset { color: #6f9bff; filter: none; }
+
+  ::selection { background: $mx-ink; color: #06100a; text-shadow: none; }
+
+  .mx-scan { background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .16) 0 1px, transparent 1px 3px); }
+}
+
+.mx-scan{position:fixed; inset:0; z-index:9996; pointer-events:none; background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);}
+/* The rain: over the page, screened, taking no clicks. */
+.mx-rain{position:fixed; inset:0; width:100vw; height:100vh; z-index:9997; opacity:.22; mix-blend-mode:screen; pointer-events:none;}
+/* The blue pill: a glossy capsule, tilted, glowing; no words (its name is its label and tooltip). */
+.mx-pill{position:fixed; right:22px; bottom:26px; z-index:9999; width:46px; height:20px; padding:0; border:0; border-radius:999px; cursor:pointer;
+  transform:rotate(-28deg); transition:transform .2s ease, box-shadow .2s ease;
+  background:radial-gradient(ellipse 60% 40% at 35% 28%, rgba(255,255,255,.75), transparent 70%), linear-gradient(160deg, #6f9bff 0%, #2a5be0 45%, #10308f 100%);
+  box-shadow:inset 0 -3px 5px rgba(0,0,30,.45), inset 0 2px 2px rgba(255,255,255,.35), 0 0 14px rgba(70,120,255,.65), 0 3px 6px rgba(0,0,0,.6);}
+.mx-pill:hover{transform:rotate(-28deg) scale(1.12); box-shadow:inset 0 -3px 5px rgba(0,0,30,.45), inset 0 2px 2px rgba(255,255,255,.35), 0 0 22px rgba(90,140,255,.9), 0 3px 6px rgba(0,0,0,.6);}
+.mx-pill:focus-visible{outline:2px solid #9dbcff; outline-offset:4px;}

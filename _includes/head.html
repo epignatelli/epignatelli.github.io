@@ -55,9 +55,14 @@
             });
         });
     </script>
-    <script src="/assets/js/trippin.js"></script>
     <script>
-        window.addEventListener("DOMContentLoaded", () => {
+        // The red pill, kept across pages (matrix.js): set before anything paints.
+        try { if (localStorage.getItem('epMatrix') === '1') document.documentElement.classList.add('is-matrix'); } catch (e) { }
+    </script>
+    <script src="/assets/js/trippin.js"></script>
+    <script src="/assets/js/matrix.js"></script>
+    <script>
+        function placeNav() {
             const nav = document.getElementById("nav");
             const intro = document.getElementById("nav-start");
             if (nav && intro) {
@@ -65,6 +70,7 @@
                 // introTop = introTop - parseFloat(getComputedStyle(parentElement).fontSize);
                 nav.style.top = `${introTop}px`;
             }
-        });
+        }
+        window.addEventListener("DOMContentLoaded", placeNav);
     </script>
 </head>
