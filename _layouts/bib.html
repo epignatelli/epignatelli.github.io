@@ -2,22 +2,20 @@
     {%- assign my_first = "E" -%}
     {%- assign my_last = "Pignatelli" -%}
     {%- for a in entry.author_array -%}
-        {%- capture name -%}{{ a.first }} {{ a.last }}{%- endcapture -%}
+        {%- capture name -%}{{ a.first }} {% if a.prefix %}{{ a.prefix }} {% endif %}{{ a.last }}{%- endcapture -%}
         {%- assign first_initial = a.first | slice: 0, 1 -%}
         {%- if first_initial == my_first and a.last == my_last -%}
             {%- capture name -%}<strong>{{ a.first }} {{ a.last }}</strong>{%- endcapture -%}
         {%- endif -%}
+        {%- if a.last == "others" -%}{%- assign name = "et al." -%}{%- endif -%}
         {{ name }}{%- unless forloop.last -%}, {% endunless -%}
-    {%- endfor -%} 
+    {%- endfor %}
     ({{ entry.year }}). {{ entry.title }}.
-    {% if entry.journal %}
-    {{ entry.journal }}
-    {% elsif entry.booktitle %}
-    {{ entry.booktitle }}
-    {% endif %}
-    {% if entry.volume %} {{ entry.volume }}{% endif %}
-    {% if entry.number %}({{ entry.number }}){% endif %}
-    {% if entry.pages %}, {{ entry.pages }}{% endif %}.
+    {% if entry.journal %}{{ entry.journal }}{% elsif entry.booktitle %}{{ entry.booktitle }}{% endif -%}
+    {%- if entry.volume %} {{ entry.volume }}{% endif -%}
+    {%- if entry.number %}({{ entry.number }}){% endif -%}
+    {%- if entry.pages %}, {{ entry.pages }}{% endif -%}.
+    {% if entry.note %}{{ entry.note }}.{% endif %}
     {% if entry.url %}
     <a href="{{ entry.url }}">[Link]</a>
     {% endif %}

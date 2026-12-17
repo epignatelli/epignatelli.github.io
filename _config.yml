@@ -30,9 +30,9 @@ title: Eduardo Pignatelli, Machine Learning Scientist
 email: edu.pignatelli@gmail.com
 description: >- # this means to ignore newlines until "baseurl:"
   Hello there, I am Eduardo, researcher in AI.
-  I currently research Continual Learning in the context of
-  Multiagent Reinforcement Learning. I am a PhD candidate at the
-  Learning and Signal Processing (LASP) at University College London (UCL).
+  I am an Assistant Professor at University College London (UCL).
+  I research Deep Reinforcement Learning and Large Language Models,
+  with a focus on the Credit Assignment Problem.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://epignatelli.com" # the base hostname & protocol for your site, e.g. http://example.com
 twitter_username: edupignatelli
