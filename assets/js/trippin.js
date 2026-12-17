@@ -1,11 +1,27 @@
-const matrixChars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+// The rain's glyphs (matrix.js).
+const matrixChars = 'ｦｱｳｴｵｶｷｹｺｻｼｽｾｿﾀﾂﾃﾅﾆﾇﾈﾊﾋﾎﾏﾐﾑﾒﾓﾔﾕﾗﾘﾜ012345789Z:.=*+-<>¦|';
 
 // The glitch is for when you haven't taken the red pill (matrix.js).
 function inMatrix() {
     return document.documentElement.classList.contains('is-matrix');
 }
 
-// Hover glitch effect on individual characters
+// A dropped frame, as BOLD.OS's hints do to the whole screen: twice, the word is a still of the rain, the second
+// a little off, then itself again. Drawn over the word (_matrix.scss, .mx-drop): its text and width never change.
+function dropFrame(el) {
+    if (el._glitching || inMatrix() || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el._glitching = true;
+    const glyphs = () => {
+        el.dataset.glyphs = Array.from(el.textContent.trim(), () => matrixChars[Math.floor(Math.random() * matrixChars.length)]).join('');
+    };
+    glyphs();
+    el.classList.add('mx-drop');
+    setTimeout(() => el.classList.remove('mx-drop'), 110);
+    setTimeout(() => { glyphs(); el.classList.add('mx-drop', 'is-off'); }, 180);
+    setTimeout(() => { el.classList.remove('mx-drop', 'is-off'); el._glitching = false; }, 260);
+}
+
+// Each word glitches under the mouse
 function setupHoverGlitch() {
     document.querySelectorAll('h1, h2, h3, h4, h5, p, ol, ul, li, span, a').forEach(el => {
         if (el.classList.contains("matrix-glitched") || el.id === "init" || el.id === "reset" || el.id === "author") return;
@@ -23,27 +39,7 @@ function setupHoverGlitch() {
                         const span = document.createElement("span");
                         span.textContent = word;
 
-                        span.addEventListener("mouseenter", () => {
-                            if (span._glitching || inMatrix()) return;
-                            span._glitching = true;
-
-                            const originalText = span.textContent;
-                            const glitchText = originalText.split('')
-                                .map(char => matrixChars[Math.floor(Math.random() * matrixChars.length)])
-                                .join('');
-
-                            span.textContent = glitchText;
-                            span.style.textShadow = '1px 0 red, -1px 0 lime';
-                            span.style.transform = 'translate(1px, -1px) scale(-1, 1)';
-                            span.style.transition = 'transform 0.05s ease, text-shadow 0.05s ease';
-
-                            setTimeout(() => {
-                                span.textContent = originalText;
-                                span.style.textShadow = '';
-                                span.style.transform = '';
-                                span._glitching = false;
-                            }, 80);
-                        });
+                        span.addEventListener("mouseenter", () => dropFrame(span));
 
                         fragment.appendChild(span);
                     }
@@ -55,22 +51,6 @@ function setupHoverGlitch() {
     });
 }
 
-function glitchCharSpan(charSpan) {
-    const originalChar = charSpan.textContent;
-    const randomChar = originalChar.split('')
-        .map(char => matrixChars[Math.floor(Math.random() * matrixChars.length)])
-        .join('');
-    charSpan.style.transition = 'transform 0.2s ease, text-shadow 0.2s ease';
-    charSpan.style.transform = 'scaleX(-1)';
-    charSpan.textContent = randomChar;
-    charSpan.style.textShadow = '1px 0 red, -1px 0 lime';
-    setTimeout(() => {
-        charSpan.style.transform = '';
-        charSpan.textContent = originalChar;
-        charSpan.style.textShadow = '';
-    }, 80);
-}
-
 window.addEventListener("load", () => {
     setupHoverGlitch();
 
@@ -78,14 +58,14 @@ window.addEventListener("load", () => {
     const authorSurname = document.getElementById("author-surname");
     if (authorName) {
         setInterval(() => {
-            if (inMatrix() || Math.random() < 0.5) return; // random chance to skip glitch cycle
-            glitchCharSpan(authorName);
+            if (Math.random() < 0.5) return; // random chance to skip glitch cycle
+            dropFrame(authorName);
         }, 1000);
     }
     if (authorSurname) {
         setInterval(() => {
-            if (inMatrix() || Math.random() < 0.5) return; // random chance to skip glitch cycle
-            glitchCharSpan(authorSurname);
+            if (Math.random() < 0.5) return; // random chance to skip glitch cycle
+            dropFrame(authorSurname);
         }, 1000);
     }
 });
