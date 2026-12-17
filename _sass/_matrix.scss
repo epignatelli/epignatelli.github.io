@@ -3,9 +3,9 @@
 $mx-ink: #b4f0bd;
 $mx-font: 'Courier New', Courier, monospace;
 
-// Turning: no element moves by itself; the page crossfades whole (matrix.js, turn).
+// Turning: no element moves by itself; a curtain fades over the page instead (matrix.js, turn).
 html.mx-turning, html.mx-turning *, html.mx-turning *::before, html.mx-turning *::after { transition: none !important; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .6s; }
+html .mx-curtain { position: fixed; inset: 0; z-index: 9998; opacity: 0; pointer-events: none; }
 
 html.is-matrix {
   background: radial-gradient(ellipse at 45% 35%, #0f2219 0%, #08140e 65%, #030805 100%) fixed #08140e;

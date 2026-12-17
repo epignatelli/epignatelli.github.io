@@ -92,23 +92,37 @@
     }
     function loop(t){ frame = requestAnimationFrame(loop); if (t - last < 33) return; last = t; draw(); }
     size();
-    if (still) { for (var k = 0; k < 40; k++) cols.forEach(function(c){ rainStep(c, true); }); draw(); } else frame = requestAnimationFrame(loop);
+    for (var k = 0; k < 40; k++) cols.forEach(function(c){ rainStep(c, true); });   // already falling when it appears
+    draw();
+    if (!still) frame = requestAnimationFrame(loop);
     addEventListener('resize', size);
     return { stop: function(){ cancelAnimationFrame(frame); removeEventListener('resize', size); cv.remove(); } };
   }
 
-  // In and out as one crossfade of the whole page. Every element has its own transition (_main.scss), so without
-  // this each block's background would fade by itself over the new one.
+  // In and out behind a curtain: the new background's colour fades in over the page, the theme changes behind it,
+  // and it fades out. Every element has its own transition (_main.scss), so without this each block's background
+  // would fade by itself. Timers, not animation events: those stop in a hidden tab.
+  var turning = false;
   function turn(on) {
-    if (root.classList.contains('is-matrix') === on) return;
+    if (turning || root.classList.contains('is-matrix') === on) return;
     function swap() {
       root.classList.add('mx-turning');
       matrix(on);
       root.offsetWidth;   // settle the new styles before transitions are back
-      requestAnimationFrame(function () { root.classList.remove('mx-turning'); });
+      setTimeout(function () { root.classList.remove('mx-turning'); }, 50);
     }
-    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(swap);
-    else swap();
+    if (document.hidden || !document.body.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap();
+    turning = true;
+    var curtain = document.createElement('div');
+    curtain.className = 'mx-curtain'; curtain.setAttribute('aria-hidden', 'true');
+    curtain.style.background = on ? '#08140e' : '#fff';
+    document.body.appendChild(curtain);
+    curtain.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-in', fill: 'forwards' });
+    setTimeout(function () {
+      swap();
+      curtain.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease-out', fill: 'forwards' });
+      setTimeout(function () { curtain.remove(); turning = false; }, 400);
+    }, 240);
   }
 
   function onPress(id, f) {
