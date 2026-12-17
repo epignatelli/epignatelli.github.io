@@ -63,14 +63,3 @@ html.is-matrix {
   box-shadow:inset 0 -3px 5px rgba(0,0,30,.45), inset 0 2px 2px rgba(255,255,255,.35), 0 0 14px rgba(70,120,255,.65), 0 3px 6px rgba(0,0,0,.6);}
 .mx-pill:hover{transform:rotate(-28deg) scale(1.12); box-shadow:inset 0 -3px 5px rgba(0,0,30,.45), inset 0 2px 2px rgba(255,255,255,.35), 0 0 22px rgba(90,140,255,.9), 0 3px 6px rgba(0,0,0,.6);}
 .mx-pill:focus-visible{outline:2px solid #9dbcff; outline-offset:4px;}
-
-// The glitch off the red pill (trippin.js): a word as a still of the rain, mirrored as in the film.
-.mx-drop { position: relative; }
-.mx-drop::after {
-  content: attr(data-glyphs); position: absolute; inset: 0; overflow: hidden; white-space: nowrap;
-  display: flex; align-items: center; justify-content: center; font-size: .9em; line-height: 1;
-  direction: ltr; transform: scaleX(-1); pointer-events: none; background: #08140e; color: #96ffaa;
-  font-family: "MS Gothic", "Hiragino Kaku Gothic Pro", "Noto Sans JP", ui-monospace, monospace; font-weight: 600;
-  text-shadow: 0 0 6px #28d75a;
-}
-.mx-drop.is-off::after { transform: translateX(-3px) scaleX(-1); }
